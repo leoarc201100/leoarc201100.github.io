@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leonardo Arcangeli | Ricerca e Didattica</title>
+  <title>Leonardo Arcangeli | Research & Teaching</title>
   <style>
     :root {
       --bg-color: #ffffff;
@@ -14,7 +14,6 @@
       --border-color: #e9ecef;
       --card-bg: #f8f9fa;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Georgia", "Times New Roman", serif;
     }
 
     * {
@@ -46,7 +45,7 @@
       text-decoration: underline;
     }
 
-    /* Barra di navigazione superiore */
+    /* Top Navigation Bar */
     header {
       position: sticky;
       top: 0;
@@ -89,18 +88,18 @@
       text-decoration: none;
     }
 
-    /* Layout principale a due colonne */
+    /* Two-Column Main Layout */
     .container {
       max-width: 1040px;
       margin: 2.5rem auto;
       padding: 0 1.5rem;
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 270px 1fr;
       gap: 3rem;
       align-items: start;
     }
 
-    /* Colonna laterale (Profilo) */
+    /* Sidebar (Profile) */
     .sidebar {
       position: sticky;
       top: 5rem;
@@ -124,8 +123,15 @@
       margin-bottom: 0.35rem;
     }
 
-    .sidebar .role {
+    .sidebar .degree {
       font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 0.2rem;
+    }
+
+    .sidebar .role {
+      font-size: 0.93rem;
       color: var(--muted-color);
       margin-bottom: 0.25rem;
     }
@@ -141,18 +147,24 @@
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       border-top: 1px solid var(--border-color);
       padding-top: 1rem;
     }
 
     .social-links li {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      align-items: baseline;
+      gap: 0.45rem;
+      word-break: break-word;
     }
 
-    /* Contenuto principale */
+    .social-links strong {
+      min-width: 78px;
+      color: var(--text-color);
+    }
+
+    /* Main Content */
     main section {
       margin-bottom: 2.8rem;
     }
@@ -170,16 +182,16 @@
       margin-bottom: 1rem;
     }
 
-    /* Lista News */
+    /* News List */
     .news-list {
       list-style: none;
     }
 
     .news-item {
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 100px 1fr;
       gap: 1rem;
-      padding: 0.5rem 0;
+      padding: 0.55rem 0;
       border-bottom: 1px dashed var(--border-color);
       font-size: 0.95rem;
     }
@@ -194,7 +206,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Schede Didattica (Teaching) */
+    /* Teaching Cards */
     .teaching-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -210,7 +222,7 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .teaching-title {
@@ -269,14 +281,14 @@
       background-color: var(--accent-hover);
     }
 
-    /* Pubblicazioni */
+    /* Publications */
     .pub-list {
       list-style: none;
     }
 
     .pub-item {
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.1rem;
       border-bottom: 1px solid var(--border-color);
     }
 
@@ -289,38 +301,42 @@
       font-size: 1rem;
       color: var(--text-color);
       display: block;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .pub-authors {
       font-size: 0.93rem;
       color: var(--text-color);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .pub-venue {
       font-size: 0.9rem;
       font-style: italic;
       color: var(--muted-color);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.55rem;
     }
 
     .pub-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.6rem;
     }
 
     .pub-tag {
-      font-size: 0.8rem;
-      padding: 0.15rem 0.5rem;
-      border: 1px solid var(--border-color);
-      border-radius: 3px;
-      background-color: var(--card-bg);
-      color: var(--text-color);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--accent-color);
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: var(--accent-color);
+      transition: all 0.2s ease;
     }
 
     .pub-tag:hover {
-      border-color: var(--accent-color);
+      background-color: var(--accent-color);
+      color: #ffffff;
       text-decoration: none;
     }
 
@@ -335,7 +351,7 @@
       text-align: center;
     }
 
-    /* Responsive per mobile e tablet */
+    /* Responsive Design */
     @media (max-width: 768px) {
       .container {
         grid-template-columns: 1fr;
@@ -350,10 +366,11 @@
       }
 
       .social-links {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
+        align-items: center;
+      }
+
+      .social-links strong {
+        min-width: auto;
       }
 
       .news-item {
@@ -365,129 +382,106 @@
 </head>
 <body>
 
-  <!-- Navigazione -->
+  <!-- Navigation -->
   <header>
     <div class="nav-container">
       <a href="#about" class="nav-brand">Leonardo Arcangeli</a>
       <ul class="nav-links">
-        <li><a href="#about">Profilo</a></li>
-        <li><a href="#news">Novità</a></li>
-        <li><a href="#teaching">Didattica</a></li>
-        <li><a href="#publications">Pubblicazioni</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#publications">Publications</a></li>
       </ul>
     </div>
   </header>
 
   <div class="container">
-    <!-- Colonna Laterale -->
+    <!-- Sidebar -->
     <aside class="sidebar">
-      <!-- Sostituisci "profilo.jpg" con il nome reale della tua foto caricata nel repository -->
-      <img src="profilo.jpg" alt="Foto di Leonardo Arcangeli" class="profile-img" onerror="this.src='https://via.placeholder.com/180?text=Foto+Profilo'">
+      <img src="profilo.jpg" alt="Leonardo Arcangeli" class="profile-img" onerror="this.src='https://via.placeholder.com/180?text=Leonardo+Arcangeli'">
       <h1>Leonardo Arcangeli</h1>
-      <div class="role">Ricercatore / Docente a contratto</div>
-      <div class="affiliation">Università degli Studi di Roma "Tor Vergata"</div>
+      <div class="degree">M.Sc. in Digital Humanities</div>
+      <div class="role">Researcher &amp; Python Lab Co-Instructor</div>
+      <div class="affiliation">University of Rome "Tor Vergata"</div>
 
       <ul class="social-links">
-        <li><strong>Email:</strong> <a href="mailto:nome.cognome@uniroma2.it">nome.cognome@uniroma2.it</a></li>
-        <li><strong>GitHub:</strong> <a href="https://github.com/tuo-username" target="_blank" rel="noopener">github.com/tuo-username</a></li>
-        <li><strong>Scholar:</strong> <a href="#" target="_blank" rel="noopener">Google Scholar</a></li>
-        <li><strong>ORCID:</strong> <a href="#" target="_blank" rel="noopener">0000-0000-0000-0000</a></li>
+        <li><strong>Email:</strong> <a href="mailto:leoarc2000@gmail.com">leoarc2000@gmail.com</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/leoarc201100" target="_blank" rel="noopener">leoarc201100</a></li>
+        <li><strong>Scholar:</strong> <a href="https://scholar.google.com/citations?user=lmxN03oAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><strong>Research:</strong> <a href="https://www.researchgate.net/profile/Leonardo-Arcangeli" target="_blank" rel="noopener">ResearchGate</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/leonardo-arcangeli" target="_blank" rel="noopener">leonardo-arcangeli</a></li>
       </ul>
     </aside>
 
-    <!-- Contenuto Principale -->
+    <!-- Main Content -->
     <main>
-      <!-- Sezione About -->
+      <!-- About Section -->
       <section id="about">
-        <h2>Profilo e Interessi di Ricerca</h2>
+        <h2>About Me</h2>
         <p>
-          La mia attività di ricerca si concentra sull'<strong>Elaborazione del Linguaggio Naturale (NLP)</strong>, sulla Linguistica Computazionale e sui sistemi di Intelligenza Artificiale neuro-simbolica e multi-agente. Mi occupo in particolare di architetture ibride per l'estrazione e la governance dei dati in ambito clinico e dell'analisi dell'allineamento emotivo nei Large Language Models (LLM).
+          I hold a B.A. in Communication Sciences and an M.Sc. in Digital Humanities from the University of Rome "Tor Vergata". My research focuses on <strong>Natural Language Processing (NLP)</strong>, Computational Linguistics, and Neuro-Symbolic and Multi-Agent AI architectures. Specifically, I investigate hybrid governance frameworks for clinical data extraction and emotional alignment and escalation dynamics in Large Language Models (LLMs).
         </p>
         <p>
-          Affianco all'attività scientifica l'attività didattica e laboratoriale presso l'Università degli Studi di Roma "Tor Vergata", curando la formazione pratica alla programmazione in Python per le scienze umane e computazionali.
+          Alongside my research activities, I serve as Co-Instructor for the Python Programming Laboratory at the University of Rome "Tor Vergata", introducing students to computational thinking, data structures, and automated text processing.
         </p>
       </section>
 
-      <!-- Sezione News -->
+      <!-- News Section -->
       <section id="news">
-        <h2>Novità</h2>
+        <h2>News</h2>
         <ul class="news-list">
           <li class="news-item">
             <span class="news-date">Nov 2026</span>
-            <span>Avvio del <strong>Laboratorio di Python (A.A. 2026/2027)</strong> presso l'Università di Roma "Tor Vergata".</span>
+            <span>Started co-teaching the <strong>Python Programming Laboratory (A.Y. 2026/2027)</strong> at the University of Rome "Tor Vergata".</span>
           </li>
           <li class="news-item">
-            <span class="news-date">Ott 2026</span>
-            <span>Discussione della tesi magistrale <em>AEGIS - Architettura di Estrazione e Governance Ibrida in Sanità</em>.</span>
+            <span class="news-date">Oct 2026</span>
+            <span>Defended my Master's thesis: <em>AEGIS - Architettura di Estrazione e Governance Ibrida in Sanità</em>.</span>
           </li>
           <li class="news-item">
-            <span class="news-date">Lug 2026</span>
-            <span>Sottomissione del lavoro sul framework <em>E.R.A.S.</em> presso il Workshop ORACLE (EMNLP 2026).</span>
+            <span class="news-date">2026</span>
+            <span>Published our paper <em>Empathy or Escalation?</em> in the Proceedings of the ORACLE Workshop at EMNLP 2026.</span>
           </li>
         </ul>
       </section>
 
-      <!-- Sezione Teaching (Didattica) -->
+      <!-- Teaching Section -->
       <section id="teaching">
-        <h2>Didattica (Teaching)</h2>
+        <h2>Teaching</h2>
 
-        <!-- Corso principale: Laboratorio di Python -->
         <div class="teaching-card">
           <div class="teaching-header">
-            <span class="teaching-title">Laboratorio di Programmazione Python</span>
-            <span class="teaching-badge">A.A. 2026/2027</span>
+            <span class="teaching-title">Python Programming Laboratory</span>
+            <span class="teaching-badge">A.Y. 2026/2027</span>
           </div>
           <div class="teaching-meta">
-            Corso di Laurea in Digital Humanities • Università degli Studi di Roma "Tor Vergata"
+            Co-Instructor &bull; M.Sc. in Digital Humanities &bull; University of Rome "Tor Vergata"
           </div>
           <p>
-            Modulo pratico dedicato ai fondamenti della programmazione in Python: strutture dati, controllo di flusso, gestione dei file e introduzione all'analisi computazionale dei testi. Sviluppato in collaborazione con il team didattico.
+            Hands-on laboratory module covering Python programming fundamentals: variables, control flow, data structures, file handling, and introductory computational text analysis.
           </p>
           <div class="teaching-links">
             <a href="https://haxroor.github.io/laboratorio-python/2026-27/" target="_blank" rel="noopener" class="btn-link primary">
-              Sito del Corso e Materiali
+              Course Website &amp; Materials
             </a>
             <a href="https://github.com/haxroor/laboratorio-python" target="_blank" rel="noopener" class="btn-link">
-              Repository GitHub
+              GitHub Repository
             </a>
           </div>
-        </div>
-
-        <!-- Spazio predisposto per ulteriori attività didattiche o tutorati -->
-        <div class="teaching-card">
-          <div class="teaching-header">
-            <span class="teaching-title">Tutorato e Seminari di Linguistica Computazionale</span>
-            <span class="teaching-badge">Attività Correlate</span>
-          </div>
-          <div class="teaching-meta">
-            Supporto alla didattica e seminari tematici su NLP e LLM
-          </div>
-          <p>
-            Assistenza agli studenti per lo sviluppo di progetti basati su modelli linguistici, estrazione dell'informazione e pipeline di analisi testuale.
-          </p>
         </div>
       </section>
 
-      <!-- Sezione Pubblicazioni -->
+      <!-- Publications Section -->
       <section id="publications">
-        <h2>Pubblicazioni e Lavori Selezionati</h2>
+        <h2>Publications</h2>
         <ul class="pub-list">
           <li class="pub-item">
-            <span class="pub-title">E.R.A.S.: Multilingual Emotional Escalation Framework in Large Language Models</span>
-            <div class="pub-authors"><strong>L. Arcangeli</strong>, et al.</div>
-            <div class="pub-venue">EMNLP 2026 Workshop ORACLE (2026)</div>
+            <span class="pub-title">Empathy or Escalation? A Multilingual Framework for Assessing Anxiety-Inducing Language in LLMs</span>
+            <div class="pub-authors"><strong>Leonardo Arcangeli</strong>, Carlotta Foschini, Ilaria Melis, Giulia Pucci</div>
+            <div class="pub-venue">Proceedings of the Workshop ORACLE at EMNLP 2026 (2026)</div>
             <div class="pub-links">
-              <a href="#" class="pub-tag">PDF</a>
-              <a href="#" class="pub-tag">Codice</a>
-            </div>
-          </li>
-          <li class="pub-item">
-            <span class="pub-title">AEGIS: Architettura di Estrazione e Governance Ibrida in Sanità</span>
-            <div class="pub-authors"><strong>L. Arcangeli</strong></div>
-            <div class="pub-venue">Tesi di Laurea Magistrale in Digital Humanities, Università di Roma "Tor Vergata" (2026)</div>
-            <div class="pub-links">
-              <a href="#" class="pub-tag">Abstract</a>
-              <a href="#" class="pub-tag">Architettura</a>
+              <a href="https://aclanthology.org/2026.oracle-main.1/" target="_blank" rel="noopener" class="pub-tag">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.oracle-main.1.pdf" target="_blank" rel="noopener" class="pub-tag">PDF</a>
             </div>
           </li>
         </ul>
@@ -496,7 +490,7 @@
   </div>
 
   <footer>
-    © 2026 Leonardo Arcangeli • Ospitato su GitHub Pages
+    &copy; 2026 Leonardo Arcangeli &bull; Hosted on GitHub Pages
   </footer>
 
 </body>
