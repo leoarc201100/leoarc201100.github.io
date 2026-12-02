@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonardo Arcangeli | Ricerca e Didattica</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #2c3e50;
+      --muted-color: #6c757d;
+      --accent-color: #1a5276;
+      --accent-hover: #113750;
+      --border-color: #e9ecef;
+      --card-bg: #f8f9fa;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Georgia", "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Barra di navigazione superiore */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    /* Layout principale a due colonne */
+    .container {
+      max-width: 1040px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Colonna laterale (Profilo) */
+    .sidebar {
+      position: sticky;
+      top: 5rem;
+      text-align: left;
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border-color);
+      margin-bottom: 1.2rem;
+      background-color: var(--card-bg);
+    }
+
+    .sidebar h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .sidebar .role {
+      font-size: 0.95rem;
+      color: var(--muted-color);
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar .affiliation {
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .social-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+    }
+
+    .social-links li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Contenuto principale */
+    main section {
+      margin-bottom: 2.8rem;
+    }
+
+    main h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.1rem;
+      color: var(--text-color);
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* Lista News */
+    .news-list {
+      list-style: none;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border-color);
+      font-size: 0.95rem;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      font-weight: 600;
+      color: var(--muted-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Schede Didattica (Teaching) */
+    .teaching-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 6px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .teaching-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .teaching-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .teaching-badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: #e1ecf4;
+      color: var(--accent-color);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .teaching-meta {
+      font-size: 0.9rem;
+      color: var(--muted-color);
+      margin-bottom: 0.75rem;
+    }
+
+    .teaching-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+
+    .btn-link {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      background-color: #ffffff;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .btn-link.primary {
+      background-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .btn-link.primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Pubblicazioni */
+    .pub-list {
+      list-style: none;
+    }
+
+    .pub-item {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .pub-item:last-child {
+      border-bottom: none;
+    }
+
+    .pub-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-color);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .pub-authors {
+      font-size: 0.93rem;
+      color: var(--text-color);
+      margin-bottom: 0.2rem;
+    }
+
+    .pub-venue {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted-color);
+      margin-bottom: 0.45rem;
+    }
+
+    .pub-links {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .pub-tag {
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+    }
+
+    .pub-tag:hover {
+      border-color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1040px;
+      margin: 3rem auto 2rem;
+      padding: 1.5rem 1.5rem 0;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--muted-color);
+      text-align: center;
+    }
+
+    /* Responsive per mobile e tablet */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .sidebar {
+        position: static;
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1.5rem;
+      }
+
+      .social-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigazione -->
+  <header>
+    <div class="nav-container">
+      <a href="#about" class="nav-brand">Leonardo Arcangeli</a>
+      <ul class="nav-links">
+        <li><a href="#about">Profilo</a></li>
+        <li><a href="#news">Novità</a></li>
+        <li><a href="#teaching">Didattica</a></li>
+        <li><a href="#publications">Pubblicazioni</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Colonna Laterale -->
+    <aside class="sidebar">
+      <!-- Sostituisci "profilo.jpg" con il nome reale della tua foto caricata nel repository -->
+      <img src="profilo.jpg" alt="Foto di Leonardo Arcangeli" class="profile-img" onerror="this.src='https://via.placeholder.com/180?text=Foto+Profilo'">
+      <h1>Leonardo Arcangeli</h1>
+      <div class="role">Ricercatore / Docente a contratto</div>
+      <div class="affiliation">Università degli Studi di Roma "Tor Vergata"</div>
+
+      <ul class="social-links">
+        <li><strong>Email:</strong> <a href="mailto:nome.cognome@uniroma2.it">nome.cognome@uniroma2.it</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/tuo-username" target="_blank" rel="noopener">github.com/tuo-username</a></li>
+        <li><strong>Scholar:</strong> <a href="#" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><strong>ORCID:</strong> <a href="#" target="_blank" rel="noopener">0000-0000-0000-0000</a></li>
+      </ul>
+    </aside>
+
+    <!-- Contenuto Principale -->
+    <main>
+      <!-- Sezione About -->
+      <section id="about">
+        <h2>Profilo e Interessi di Ricerca</h2>
+        <p>
+          La mia attività di ricerca si concentra sull'<strong>Elaborazione del Linguaggio Naturale (NLP)</strong>, sulla Linguistica Computazionale e sui sistemi di Intelligenza Artificiale neuro-simbolica e multi-agente. Mi occupo in particolare di architetture ibride per l'estrazione e la governance dei dati in ambito clinico e dell'analisi dell'allineamento emotivo nei Large Language Models (LLM).
+        </p>
+        <p>
+          Affianco all'attività scientifica l'attività didattica e laboratoriale presso l'Università degli Studi di Roma "Tor Vergata", curando la formazione pratica alla programmazione in Python per le scienze umane e computazionali.
+        </p>
+      </section>
+
+      <!-- Sezione News -->
+      <section id="news">
+        <h2>Novità</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">Nov 2026</span>
+            <span>Avvio del <strong>Laboratorio di Python (A.A. 2026/2027)</strong> presso l'Università di Roma "Tor Vergata".</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Ott 2026</span>
+            <span>Discussione della tesi magistrale <em>AEGIS - Architettura di Estrazione e Governance Ibrida in Sanità</em>.</span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">Lug 2026</span>
+            <span>Sottomissione del lavoro sul framework <em>E.R.A.S.</em> presso il Workshop ORACLE (EMNLP 2026).</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Sezione Teaching (Didattica) -->
+      <section id="teaching">
+        <h2>Didattica (Teaching)</h2>
+
+        <!-- Corso principale: Laboratorio di Python -->
+        <div class="teaching-card">
+          <div class="teaching-header">
+            <span class="teaching-title">Laboratorio di Programmazione Python</span>
+            <span class="teaching-badge">A.A. 2026/2027</span>
+          </div>
+          <div class="teaching-meta">
+            Corso di Laurea in Digital Humanities • Università degli Studi di Roma "Tor Vergata"
+          </div>
+          <p>
+            Modulo pratico dedicato ai fondamenti della programmazione in Python: strutture dati, controllo di flusso, gestione dei file e introduzione all'analisi computazionale dei testi. Sviluppato in collaborazione con il team didattico.
+          </p>
+          <div class="teaching-links">
+            <a href="https://haxroor.github.io/laboratorio-python/2026-27/" target="_blank" rel="noopener" class="btn-link primary">
+              Sito del Corso e Materiali
+            </a>
+            <a href="https://github.com/haxroor/laboratorio-python" target="_blank" rel="noopener" class="btn-link">
+              Repository GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Spazio predisposto per ulteriori attività didattiche o tutorati -->
+        <div class="teaching-card">
+          <div class="teaching-header">
+            <span class="teaching-title">Tutorato e Seminari di Linguistica Computazionale</span>
+            <span class="teaching-badge">Attività Correlate</span>
+          </div>
+          <div class="teaching-meta">
+            Supporto alla didattica e seminari tematici su NLP e LLM
+          </div>
+          <p>
+            Assistenza agli studenti per lo sviluppo di progetti basati su modelli linguistici, estrazione dell'informazione e pipeline di analisi testuale.
+          </p>
+        </div>
+      </section>
+
+      <!-- Sezione Pubblicazioni -->
+      <section id="publications">
+        <h2>Pubblicazioni e Lavori Selezionati</h2>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <span class="pub-title">E.R.A.S.: Multilingual Emotional Escalation Framework in Large Language Models</span>
+            <div class="pub-authors"><strong>L. Arcangeli</strong>, et al.</div>
+            <div class="pub-venue">EMNLP 2026 Workshop ORACLE (2026)</div>
+            <div class="pub-links">
+              <a href="#" class="pub-tag">PDF</a>
+              <a href="#" class="pub-tag">Codice</a>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-title">AEGIS: Architettura di Estrazione e Governance Ibrida in Sanità</span>
+            <div class="pub-authors"><strong>L. Arcangeli</strong></div>
+            <div class="pub-venue">Tesi di Laurea Magistrale in Digital Humanities, Università di Roma "Tor Vergata" (2026)</div>
+            <div class="pub-links">
+              <a href="#" class="pub-tag">Abstract</a>
+              <a href="#" class="pub-tag">Architettura</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    © 2026 Leonardo Arcangeli • Ospitato su GitHub Pages
+  </footer>
+
+</body>
+</html>
